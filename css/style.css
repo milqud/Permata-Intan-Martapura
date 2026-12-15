@@ -1,0 +1,816 @@
+/* ===== 1. Reset & variabel warna ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --utama: #00838f;     /* teal - tema varian NIM akhir 3 */
+    --aksen: #ffd54f;     /* emas hangat */
+    --latar: #e0f2f1;     /* teal sangat muda */
+    --teks: #102a2c;      /* teal gelap */
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--latar);
+    color: var(--teks);
+    line-height: 1.6;
+}
+
+/* ===== 2. Navbar (Flexbox) ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background-color: var(--utama);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.ikon-logo {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 50%;
+    border: 2px solid var(--aksen);
+    background-color: rgba(0, 77, 85, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    object-fit: contain;
+}
+
+.logo span {
+    color: var(--aksen);
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.menu a:hover,
+.menu a.aktif {
+    background-color: var(--aksen);
+    color: var(--teks);
+}
+
+/* ===== 3. Hero ===== */
+.hero {
+    text-align: center;
+    padding: 96px 8%;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url("../img/banner.jpg") center / cover;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.subjudul-hero {
+    display: inline-block;
+    padding: 4px 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--aksen);
+    border-radius: 20px;
+    background-color: rgba(0, 131, 143, 0.45);
+    color: var(--aksen);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.tombol {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background-color: var(--aksen);
+    color: var(--teks);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30px;
+}
+
+.tombol:hover {
+    background-color: white;
+}
+
+/* ===== 4. Kontainer & judul ===== */
+.kontainer {
+    padding: 40px 8%;
+}
+
+.judul-bagian {
+    text-align: center;
+    margin: 24px 0;
+    color: var(--utama);
+}
+
+/* ===== 5. Kartu produk (Flexbox + box model) ===== */
+.daftar-kartu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+
+.kartu {
+    width: 280px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.kartu:hover {
+    transform: translateY(-6px);
+}
+
+.kartu img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.harga {
+    font-weight: bold;
+    color: var(--utama);
+    font-size: 20px;
+    margin-top: 8px;
+}
+
+/* Latihan 3.4: gaya butir "Mengapa Memilih Kami?" */
+.keunggulan {
+    max-width: 600px;
+    margin: 0 auto;
+    list-style: none;
+    padding-left: 0;
+}
+
+.keunggulan > li {
+    border-left: 4px solid var(--aksen);
+    background-color: white;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.keunggulan ul {
+    margin-top: 6px;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.keunggulan ul li {
+    margin-bottom: 4px;
+}
+
+/* ===== 6. Tabel produk & lokasi cabang ===== */
+.tabel-produk {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tabel-produk caption {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--teks);
+}
+
+.tabel-produk th {
+    background-color: var(--utama);
+    color: white;
+    padding: 12px;
+}
+
+.tabel-produk td {
+    padding: 10px;
+    border-bottom: 1px solid #d9ecec;
+    text-align: center;
+}
+
+.tabel-produk tbody tr:nth-child(even) {
+    background-color: #eef9f9;
+}
+
+.tabel-produk img {
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* ===== 7. Formulir ===== */
+.form-pesan {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-pesan fieldset {
+    border: 1px solid #80cbc4;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.form-pesan legend {
+    padding: 0 8px;
+    font-weight: bold;
+    color: var(--utama);
+}
+
+.form-pesan p {
+    margin-bottom: 12px;
+}
+
+.form-pesan input[type="text"],
+.form-pesan input[type="email"],
+.form-pesan input[type="tel"],
+.form-pesan input[type="number"],
+.form-pesan input[type="date"],
+.form-pesan select,
+.form-pesan textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    margin-top: 4px;
+}
+
+/* Tugas 3 - Aturan CSS baru #1: :focus pada input, select, dan textarea */
+.form-pesan input:focus,
+.form-pesan select:focus,
+.form-pesan textarea:focus {
+    outline: none;
+    border-color: var(--utama);
+    box-shadow: 0 0 0 3px rgba(0, 131, 143, 0.2);
+}
+
+.form-pesan button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--utama);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Tugas 3 - Aturan CSS baru #2: hover tombol & pembeda tombol reset */
+.form-pesan button:hover {
+    background-color: #006064;
+}
+
+.form-pesan button[type="reset"] {
+    background-color: #607d8b;
+    margin-left: 8px;
+}
+
+.form-pesan button[type="reset"]:hover {
+    background-color: #455a64;
+}
+
+/* ===== 8. Halaman Tentang & Kartu Tim (Tugas 3 - Aturan CSS baru) ===== */
+/* Tugas 3 - Aturan CSS baru #3: kotak narasi Sejarah Usaha & Visi Misi */
+.kotak-cerita {
+    max-width: 820px;
+    margin: 0 auto 24px;
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kotak-cerita p {
+    margin-bottom: 12px;
+}
+
+/* Tugas 3 - Aturan CSS baru #4: gambar halaman tentang & daftar misi */
+.gambar-tentang {
+    display: block;
+    max-width: 100%;
+    width: 360px;
+    height: auto;
+    margin: 0 auto 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.daftar-misi {
+    padding-left: 24px;
+}
+
+.daftar-misi li {
+    margin-bottom: 8px;
+}
+
+/* Tugas 3 - Aturan CSS baru #5: Flexbox daftar & kartu Tim Kami */
+.daftar-tim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.kartu-tim {
+    width: 260px;
+    background-color: white;
+    border-top: 4px solid var(--utama);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+}
+
+.kartu-tim:hover {
+    transform: translateY(-5px);
+}
+
+.kartu-tim h3 {
+    color: var(--utama);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.grup-avatar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.grup-avatar .avatar-tim {
+    width: 80px;
+    height: 80px;
+    margin: 0;
+}
+
+.avatar-tim {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--utama);
+    background-color: var(--latar);
+    margin: 0 auto 12px;
+}
+
+.kartu-tim ul {
+    padding-left: 18px;
+}
+
+.kartu-tim li {
+    margin-bottom: 6px;
+}
+
+/* ===== 9. Footer ===== */
+.footer {
+    text-align: center;
+    padding: 24px;
+    background-color: var(--teks);
+    color: white;
+    margin-top: 40px;
+}
+
+/* Tugas 3 - Aturan CSS baru #6: warna tautan di footer agar kontras */
+.footer a {
+    color: var(--aksen);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== 10. Pertemuan 4: Grid untuk kartu ===== */
+.daftar-kartu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.kartu {
+    width: auto;
+}
+
+/* ===== 11. Tambahan untuk JavaScript ===== */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.rincian-bayar {
+    background-color: #f4fbfb;
+    border: 1px solid #b2dfdb;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.rincian-bayar p {
+    margin-bottom: 4px;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--utama);
+}
+
+.error {
+    color: #c62828;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.ringkasan {
+    display: none;
+    max-width: 600px;
+    margin: 24px auto 0;
+    padding: 20px;
+    background-color: #e8f5e9;
+    border-left: 6px solid #43a047;
+    border-radius: 8px;
+}
+
+.ringkasan h3 {
+    color: #2e7d32;
+    margin-bottom: 8px;
+}
+
+/* Fitur tambahan: kotak pencarian tabel produk */
+.kotak-cari {
+    max-width: 420px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+.kotak-cari label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: var(--utama);
+}
+
+.kotak-cari input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #80cbc4;
+    border-radius: 24px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: white;
+}
+
+.kotak-cari input:focus {
+    outline: none;
+    border-color: var(--utama);
+    box-shadow: 0 0 0 3px rgba(0, 131, 143, 0.2);
+}
+
+.bungkus-tabel {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Latihan 4.4: tombol Ke Atas */
+.ke-atas {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--utama);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+}
+
+.ke-atas:hover {
+    background-color: var(--aksen);
+    color: var(--teks);
+}
+
+.ke-atas.tampil {
+    display: block;
+}
+
+/* ===== 12. Responsive: layar lebar (>= 1200px) — Latihan 4.1 ===== */
+@media (min-width: 1200px) {
+    .daftar-kartu {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ===== 13. Responsive: tablet (<= 900px) ===== */
+@media (max-width: 900px) {
+    .daftar-kartu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+/* ===== 14. Responsive: ponsel (<= 600px) ===== */
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .navbar nav {
+        width: 100%;
+    }
+
+    .menu {
+        display: none;          /* disembunyikan, dibuka lewat JS */
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .menu.tampil {
+        display: flex;
+    }
+
+    .daftar-kartu {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 48px 6%;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .kontainer {
+        padding: 24px 5%;
+    }
+
+    .kolom-ket {
+        display: none;          /* kolom Keterangan disembunyikan di ponsel */
+    }
+
+    .kartu-tim {
+        width: 100%;
+    }
+}
+
+/* ===== 15. Fitur Tambahan Pribadi: Mode Gelap, Badge & Zoom Foto ===== */
+.aksi-navbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: 2;
+}
+
+.navbar nav {
+    order: 1;
+    margin-left: auto;
+    margin-right: 14px;
+}
+
+.tombol-tema {
+    font-size: 18px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.tombol-tema:hover {
+    background-color: var(--aksen);
+    transform: scale(1.08);
+}
+
+@media (max-width: 600px) {
+    .aksi-navbar {
+        order: 1;
+    }
+
+    .navbar nav {
+        order: 2;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+/* Badge label & efek zoom halus foto kartu */
+.kartu {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: var(--utama);
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.badge-aksen {
+    background-color: var(--aksen);
+    color: var(--teks);
+}
+
+.badge-baru {
+    background-color: #2e7d32;
+    color: white;
+}
+
+.bungkus-foto {
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.bungkus-foto img {
+    display: block;
+    margin-bottom: 0;
+    transition: transform 0.3s ease;
+}
+
+.kartu:hover .bungkus-foto img {
+    transform: scale(1.06);
+}
+
+/* Mode Gelap (Nuansa Teal Gelap) */
+body.gelap {
+    background-color: #0b1d20;
+    color: #e6f4f5;
+}
+
+body.gelap .navbar {
+    background-color: #074e56;
+}
+
+body.gelap .judul-bagian,
+body.gelap .harga,
+body.gelap .total,
+body.gelap .kartu-tim h3,
+body.gelap .form-pesan legend,
+body.gelap .kotak-cari label {
+    color: var(--aksen);
+}
+
+body.gelap .kartu,
+body.gelap .keunggulan > li,
+body.gelap .tabel-produk,
+body.gelap .form-pesan,
+body.gelap .kotak-cerita,
+body.gelap .kartu-tim {
+    background-color: #132c30;
+    color: #e6f4f5;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.gelap .tabel-produk caption {
+    color: #e6f4f5;
+}
+
+body.gelap .tabel-produk th {
+    background-color: #074e56;
+}
+
+body.gelap .tabel-produk td {
+    border-bottom-color: #1f454b;
+}
+
+body.gelap .tabel-produk tbody tr:nth-child(even) {
+    background-color: #19383d;
+}
+
+body.gelap .form-pesan fieldset {
+    border-color: #266068;
+}
+
+body.gelap .form-pesan input[type="text"],
+body.gelap .form-pesan input[type="email"],
+body.gelap .form-pesan input[type="tel"],
+body.gelap .form-pesan input[type="number"],
+body.gelap .form-pesan input[type="date"],
+body.gelap .form-pesan select,
+body.gelap .form-pesan textarea,
+body.gelap .kotak-cari input {
+    background-color: #0e2326;
+    color: #e6f4f5;
+    border-color: #2a656e;
+}
+
+body.gelap .rincian-bayar {
+    background-color: #0e2326;
+    border-color: #266068;
+}
+
+body.gelap .ringkasan {
+    background-color: #163628;
+    border-left-color: #66bb6a;
+    color: #e8f5e9;
+}
+
+body.gelap .ringkasan h3 {
+    color: #81c784;
+}
+
+body.gelap .error {
+    color: #ff8a80;
+}
+
+body.gelap .footer {
+    background-color: #061214;
+}
+
+/* Tombol kirim WhatsApp & Email di dalam kotak ringkasan */
+.aksi-ringkasan {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tombol-wa,
+.tombol-email {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.tombol-wa {
+    background-color: #25d366;
+}
+
+.tombol-wa:hover {
+    background-color: #1da851;
+}
+
+.tombol-email {
+    background-color: var(--utama);
+}
+
+.tombol-email:hover {
+    background-color: #006064;
+}

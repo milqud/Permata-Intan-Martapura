@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Permata Intan Martapura - 2510020053</title>
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo"><img src="img/logo.png" alt="Logo Permata Intan Martapura" class="ikon-logo">Permata<span>Intan</span></a>
+        <div class="aksi-navbar">
+            <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti mode gelap">&#127769;</button>
+            <button type="button" class="hamburger" id="hamburger" aria-label="Buka menu">&#9776;</button>
+        </div>
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="pesan.html">Pesan</a></li>
+                <li><a href="kontak.html" class="aktif">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="kontainer">
+        <section>
+            <h2 class="judul-bagian">Lokasi Cabang</h2>
+            <div class="bungkus-tabel">
+                <table class="tabel-produk">
+                    <caption>Daftar Lokasi Cabang Permata Intan Martapura</caption>
+                    <thead>
+                        <tr>
+                            <th>Wilayah</th>
+                            <th>Nama Cabang</th>
+                            <th class="kolom-ket">Alamat</th>
+                            <th>Jam Buka</th>
+                            <th>Telepon</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">Martapura</td>
+                            <td>Cabang Pusat Martapura</td>
+                            <td class="kolom-ket">Jl. Ahmad Yani Km. 39 No. 14, Martapura</td>
+                            <td>09.00 &ndash; 18.00 WITA</td>
+                            <td>0813-8724-0217</td>
+                        </tr>
+                        <tr>
+                            <td>Cabang Pasar CBS</td>
+                            <td class="kolom-ket">Komplek Cahaya Bumi Selamat Blok B No. 8, Martapura</td>
+                            <td>09.00 &ndash; 17.00 WITA</td>
+                            <td>0813-8724-0218</td>
+                        </tr>
+                        <tr>
+                            <td>Banjarbaru</td>
+                            <td>Cabang Banjarbaru</td>
+                            <td class="kolom-ket">Jl. Panglima Batur No. 27, Banjarbaru</td>
+                            <td>10.00 &ndash; 19.00 WITA</td>
+                            <td>0813-8724-0219</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5"><em>* Seluruh cabang melayani konsultasi keaslian batu permata dan pembersihan perhiasan gratis.</em></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="judul-bagian">Kritik dan Saran</h2>
+            <form class="form-pesan" id="formKontak" action="#" method="post">
+                <fieldset>
+                    <legend>Formulir Kritik dan Saran</legend>
+                    <p>
+                        <label for="nama">Nama Lengkap</label><br>
+                        <input type="text" id="nama" name="nama" placeholder="contoh: Budi Santoso" required>
+                    </p>
+                    <p>
+                        <label for="email">Email</label><br>
+                        <input type="email" id="email" name="email" placeholder="contoh: budi@email.com" required>
+                    </p>
+                    <p>
+                        <label for="kategori">Kategori Masukan</label><br>
+                        <select id="kategori" name="kategori" required>
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="pelayanan">Pelayanan Toko</option>
+                            <option value="produk">Kualitas Produk</option>
+                            <option value="pengiriman">Pengiriman</option>
+                            <option value="harga">Harga &amp; Promo</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </p>
+                    <p>
+                        Penilaian Layanan (1 &ndash; 5):<br>
+                        <input type="radio" id="nilai1" name="penilaian" value="1" required>
+                        <label for="nilai1">1 (Sangat Kurang)</label><br>
+                        <input type="radio" id="nilai2" name="penilaian" value="2">
+                        <label for="nilai2">2 (Kurang)</label><br>
+                        <input type="radio" id="nilai3" name="penilaian" value="3">
+                        <label for="nilai3">3 (Cukup)</label><br>
+                        <input type="radio" id="nilai4" name="penilaian" value="4">
+                        <label for="nilai4">4 (Baik)</label><br>
+                        <input type="radio" id="nilai5" name="penilaian" value="5">
+                        <label for="nilai5">5 (Sangat Baik)</label>
+                    </p>
+                    <p>
+                        <label for="saran">Kritik dan Saran</label><br>
+                        <textarea id="saran" name="saran" rows="4" cols="40" placeholder="Tuliskan kritik atau saran Anda..." required></textarea>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="setuju" name="setuju" value="ya" required>
+                        <label for="setuju">Saya bersedia dihubungi kembali terkait masukan yang disampaikan</label>
+                    </p>
+                    <p id="kontakError" class="error"></p>
+                    <p>
+                        <button type="submit">Kirim Masukan</button>
+                        <button type="reset">Ulangi</button>
+                    </p>
+                </fieldset>
+            </form>
+
+            <div id="ringkasanKontak" class="ringkasan"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Jl. Ahmad Yani Km. 39 No. 14, Martapura &middot; WhatsApp: <a href="https://wa.me/6281387240217" target="_blank" rel="noopener noreferrer">0813-8724-0217</a></p>
+        <p>&copy; 2008 Permata Intan Martapura &middot; Ahmad Ma'ruf Mufid - 2510020053</p>
+    </footer>
+
+    <button type="button" id="keAtas" class="ke-atas" aria-label="Kembali ke atas">&uarr; Ke Atas</button>
+    <script src="js/script.js"></script>
+</body>
+</html>
